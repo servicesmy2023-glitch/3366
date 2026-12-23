@@ -4,6 +4,8 @@ const IORedis = require('ioredis');
 
 const bot = new Telegraf(process.env.TELEGRAM_TOKEN);
 
+const MEU_ID = 8055064382;
+
 const connection = new IORedis(process.env.REDIS_URL, {
   maxRetriesPerRequest: null
 });
@@ -15,6 +17,14 @@ async function mandarFila(name, data) {
     backoff: { type: 'exponential', delay: 5000 }
   });
 }
+
+// TRAVA - SÓ VOCÊ USA
+bot.use((ctx, next) => {
+  if (ctx.from.id !== MEU_ID) {
+    return ctx.reply('Você não tem acesso a esse bot.');
+  }
+  return next();
+});
 
 bot.start((ctx) => {
   ctx.reply('Bem-vindo ao 3366! 💰\n\nComandos:\n/pix 50 - enviar PIX de 50\n/saldo - ver seu saldo\n/saque 100 - pedir saque de 100');
