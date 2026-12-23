@@ -1,13 +1,1 @@
-{
-  "name": "3366-worker",
-  "version": "1.0.0",
-  "main": "worker.js",
-  "scripts": {
-    "start": "node worker.js"
-  },
-  "dependencies": {
-    "bullmq": "^5.4.0",
-    "ioredis": "^5.3.2",
-    "node-cron": "^3.0.3"
-  }
-}
+"telegraf": "^4.16.3"
